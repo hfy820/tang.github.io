@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fdf6f0">
+<meta name="description" content="20 道题，测出你是什么口味的糖。32 种糖果人格，六维口味图，可保存的分享卡。">
+<title>你是什么口味的糖 · 趣味测试</title>
+<style>
+/* ============ 基础 ============ */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:#3c2f2c;
+  background:#fdf6f0;
+  background-image:
+    radial-gradient(circle at 10% 6%, #ffe3ec 0, rgba(255,227,236,0) 40%),
+    radial-gradient(circle at 92% 94%, #e2f4ef 0, rgba(226,244,239,0) 44%);
+  background-attachment:fixed;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+button{font-family:inherit;border:0;background:none;cursor:pointer;color:inherit}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:460px;margin:0 auto;padding:0 20px 44px;position:relative}
+.view{display:none}
+.view.on{display:block}
+.mono-num{font-variant-numeric:tabular-nums}
+
+/* ============ 封面 ============ */
+.cover{padding-top:44px;text-align:center}
+.jar{width:200px;height:200px;margin:2px auto 6px;display:block}
+.kicker{
+  display:inline-block;font-size:11px;letter-spacing:2.4px;color:#c59a9a;
+  padding:5px 12px;border:1px solid #f1dcd8;border-radius:20px;background:#fffdfb;
+  margin-top:6px;
+}
+h1{
+  font-size:33px;line-height:1.34;margin:16px 0 0;letter-spacing:1px;
+  font-weight:700;color:#33242a;
+}
+h1 .dot{color:#ef5f7e}
+.cover-sub{
+  font-size:14.5px;color:#8d7975;margin:12px auto 0;max-width:300px;line-height:1.75;
+}
+.cta{
+  display:block;width:100%;height:54px;margin-top:30px;border-radius:27px;
+  background:linear-gradient(135deg,#ff8ba4,#ee4f74);
+  color:#fff;font-size:17px;font-weight:600;letter-spacing:2px;
+  box-shadow:0 12px 24px -12px rgba(238,79,116,.75);
+  transition:transform .16s ease, box-shadow .16s ease;
+}
+.cta:active{transform:translateY(1px) scale(.992);box-shadow:0 7px 16px -10px rgba(238,79,116,.75)}
+.cover-links{margin-top:18px;text-align:center}
+.linkbtn{
+  font-size:13.5px;color:#a58e88;padding:8px 10px;letter-spacing:.5px;
+}
+.linkbtn:active{color:#d94a6a}
+.cover-foot{margin-top:34px;font-size:11.5px;color:#c7b3ad;letter-spacing:1px;text-align:center}
+
+/* ============ 答题 ============ */
+.quiz-top{display:flex;align-items:center;padding-top:22px}
+.back{
+  width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid #f2e2db;
+  display:flex;align-items:center;justify-content:center;font-size:16px;color:#a08781;
+  box-shadow:0 4px 10px -6px rgba(120,80,70,.45);
+  margin-right:10px;flex:0 0 auto;
+}
+.count{margin-left:auto;font-size:13px;color:#a58e88;letter-spacing:1px}
+.count b{color:#d94a6a;font-size:16px;font-weight:700}
+.track{height:5px;border-radius:3px;background:#f5e5df;margin-top:16px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#ffa9bb,#ee4f74);transition:width .28s ease}
+.segbar{display:flex;margin-top:18px}
+.segbar b{
+  font-size:12px;font-weight:500;color:#a9938d;padding:5px 11px;border-radius:14px;
+  background:#fff;border:1px solid #f4e6e0;white-space:nowrap;transition:all .2s ease;
+}
+.segbar b + b{margin-left:6px}
+.segbar b.on{background:#ffe4ea;border-color:#ffd0da;color:#d94a6a;font-weight:600}
+.qbox{margin-top:22px;min-height:74px}
+.qtext{font-size:21px;line-height:1.55;font-weight:600;color:#33242a;letter-spacing:.2px}
+.qhint{font-size:12px;color:#c0aaa3;margin-top:8px;letter-spacing:.5px}
+.opts{margin-top:18px}
+.opt{
+  display:flex;align-items:flex-start;width:100%;text-align:left;
+  background:#fff;border:1px solid #f3e4dd;border-radius:17px;
+  padding:15px 16px;box-shadow:0 6px 16px -14px rgba(120,80,70,.5);
+  transition:border-color .18s ease, background .18s ease, transform .12s ease;
+}
+.opt + .opt{margin-top:11px}
+.opt .k{
+  flex:0 0 auto;width:25px;height:25px;border-radius:50%;background:#fff0f4;
+  color:#dc5b78;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  margin-right:11px;margin-top:1px;
+}
+.opt .t{font-size:15.5px;line-height:1.6;color:#42322f}
+.opt:active{transform:scale(.988)}
+.opt.sel{border-color:#f7b6c5;background:#fff7f9}
+.opt.sel .k{background:#ef5f7e;color:#fff}
+.opt.dim{opacity:.55}
+.quiz-tip{margin-top:20px;font-size:11.5px;color:#c6b0a9;text-align:center;letter-spacing:.8px}
+
+/* ============ 结果 ============ */
+.res-head{padding-top:26px;text-align:center}
+.res-eyebrow{font-size:11px;letter-spacing:2.6px;color:#c59a9a}
+.hero{
+  background:#fff;border:1px solid #f6e6df;border-radius:26px;
+  padding:26px 22px 22px;margin-top:12px;text-align:center;
+  box-shadow:0 18px 40px -32px rgba(140,90,80,.6);
+  position:relative;overflow:hidden;
+}
+.hero:before{
+  content:"";position:absolute;left:0;top:0;width:100%;height:74px;
+  background:linear-gradient(180deg,#fff6f8,rgba(255,246,248,0));pointer-events:none;
+}
+.candy-badge{
+  width:96px;height:96px;border-radius:50%;margin:0 auto;
+  display:flex;align-items:center;justify-content:center;
+  font-size:44px;line-height:1;
+  box-shadow:inset 0 -8px 16px rgba(255,255,255,.6), 0 10px 20px -14px rgba(140,90,80,.7);
+  position:relative;z-index:1;
+}
+.candy-badge .txt{font-size:34px;font-weight:700;color:#7a4c55}
+.res-name{font-size:29px;font-weight:700;letter-spacing:.6px;margin-top:16px;color:#33242a;position:relative;z-index:1}
+.res-tag{font-size:14.5px;color:#947e79;margin-top:7px;position:relative;z-index:1}
+.sim-pill{
+  display:inline-flex;align-items:baseline;margin-top:14px;padding:6px 15px;border-radius:20px;
+  background:#fff4f7;border:1px solid #ffe0e8;color:#d94a6a;font-size:12px;letter-spacing:.5px;
+  position:relative;z-index:1;
+}
+.sim-pill b{font-size:19px;font-weight:700;margin:0 3px;letter-spacing:0}
+.sim-pill span{color:#b98d96}
+
+.sect{background:#fff;border:1px solid #f6e6df;border-radius:22px;padding:20px;margin-top:14px;box-shadow:0 14px 30px -30px rgba(140,90,80,.5)}
+.sect-title{display:flex;align-items:center;font-size:11.5px;letter-spacing:2px;color:#bb9d96;margin-bottom:12px}
+.sect-title i{width:6px;height:6px;border-radius:50%;background:#ef5f7e;margin-right:7px;flex:0 0 auto}
+.sect-title em{font-style:normal;color:#cbb6b0;letter-spacing:1px;margin-left:auto;font-size:10.5px}
+.desc-text{font-size:14.8px;line-height:1.85;color:#5a4643}
+.dos{margin:2px 0 0;padding:0;list-style:none}
+.dos li{display:flex;align-items:flex-start;font-size:14.2px;line-height:1.7;color:#5a4643;padding:7px 0;border-bottom:1px dashed #f6ece7}
+.dos li:last-child{border-bottom:0;padding-bottom:0}
+.dos li:first-child{padding-top:0}
+.dos li .dot{flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:#f0a9b8;margin:9px 9px 0 0}
+.quote{font-size:14.2px;line-height:1.85;color:#6a5450;background:#fffaf7;border-radius:14px;padding:13px 15px;border:1px solid #f8ece5}
+.care{font-size:13.6px;line-height:1.8;color:#8a7168}
+.care b{color:#d94a6a;font-weight:600}
+
+.bars{margin-top:4px}
+.bar{display:flex;align-items:center;font-size:12px;color:#a2887f}
+.bar + .bar{margin-top:11px}
+.bar .n{flex:0 0 42px;letter-spacing:.5px}
+.bar .rail{flex:1;height:9px;border-radius:6px;background:#f7ece7;overflow:hidden;margin-right:10px}
+.bar .rail i{display:block;height:100%;border-radius:6px;transition:width .5s cubic-bezier(.23,1,.32,1)}
+.bar .v{flex:0 0 30px;text-align:right;color:#bda7a0;font-variant-numeric:tabular-nums}
+
+.actions{margin-top:16px}
+.actions .btn + .btn{margin-top:10px}
+.btn{
+  display:flex;align-items:center;justify-content:center;width:100%;height:50px;border-radius:25px;
+  font-size:15.5px;font-weight:600;letter-spacing:1px;
+}
+.btn.solid{background:linear-gradient(135deg,#ff8ba4,#ee4f74);color:#fff;box-shadow:0 12px 22px -14px rgba(238,79,116,.8)}
+.btn.line{background:#fff;border:1px solid #f0dbd4;color:#9a8078}
+.btn.ghost{background:#fff4f7;border:1px solid #ffe0e8;color:#d94a6a}
+.btn:active{transform:scale(.99)}
+.res-foot{text-align:center;font-size:11px;color:#c9b4ae;letter-spacing:.8px;margin-top:22px}
+
+/* ============ 图鉴 ============ */
+.gal-top{display:flex;align-items:center;padding-top:22px}
+.gal-title{font-size:22px;font-weight:700;letter-spacing:.5px}
+.chips{display:flex;flex-wrap:wrap;margin-top:16px}
+.chips button{
+  font-size:12px;color:#a58e88;background:#fff;border:1px solid #f2e2db;border-radius:16px;
+  padding:6px 13px;margin:0 8px 8px 0;transition:all .18s ease;letter-spacing:.5px;
+}
+.chips button.on{background:#ffe4ea;border-color:#ffd0da;color:#d94a6a;font-weight:600}
+.grid{display:flex;flex-wrap:wrap;margin:6px -6px 0}
+.card{
+  width:calc(50% - 12px);margin:0 6px 12px;background:#fff;border:1px solid #f6e6df;border-radius:18px;
+  padding:15px 13px;text-align:center;box-shadow:0 10px 20px -20px rgba(140,90,80,.55);
+  transition:transform .14s ease;
+}
+.card:active{transform:scale(.985)}
+.card .candy-badge{width:52px;height:52px;font-size:25px;box-shadow:none;margin-bottom:9px}
+.card .candy-badge .txt{font-size:20px}
+.card .cn{font-size:13.6px;font-weight:600;color:#3f2f2c;line-height:1.4}
+.card .ct{font-size:11.5px;color:#b09a94;margin-top:4px;line-height:1.5}
+.gal-note{font-size:11.5px;color:#c5afa8;text-align:center;margin-top:10px;letter-spacing:.5px;line-height:1.7}
+
+/* ============ 分享浮层 ============ */
+.share{
+  position:fixed;top:0;left:0;right:0;bottom:0;inset:0;background:rgba(48,30,34,.66);z-index:50;
+  display:none;align-items:center;justify-content:center;padding:20px;
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+}
+.share.on{display:flex}
+.share-inner{width:100%;max-width:380px;text-align:center}
+.share-inner img{
+  width:auto;max-width:100%;max-height:68vh;border-radius:18px;margin:0 auto;
+  box-shadow:0 24px 50px -24px rgba(0,0,0,.7);
+}
+.share-tip{font-size:12.5px;color:#fff;opacity:.92;margin-top:14px;letter-spacing:.6px}
+.share-btns{display:flex;justify-content:center;margin-top:12px}
+.share-btns button{
+  font-size:13px;color:#fff;border:1px solid rgba(255,255,255,.36);border-radius:20px;
+  padding:8px 18px;margin:0 5px;background:rgba(255,255,255,.1);
+}
+.share-btns button.primary{background:#ee4f74;border-color:#ee4f74;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== 视图：封面 ===== -->
+  <section id="v-home" class="view on">
+    <div class="cover">
+      <svg class="jar" viewBox="0 0 200 200" aria-hidden="true">
+        <ellipse cx="100" cy="181" rx="55" ry="8" fill="#f0d9d0" opacity=".6"/>
+        <rect x="58" y="56" width="84" height="112" rx="24" fill="#fffdfb" stroke="#f2d5cb" stroke-width="3"/>
+        <rect x="70" y="41" width="60" height="18" rx="9" fill="#f9b9c9"/>
+        <rect x="70" y="41" width="60" height="7" rx="3.5" fill="#ffd3de"/>
+        <circle cx="86" cy="92" r="15" fill="#ff9db4"/>
+        <path d="M74 92a12 12 0 0 1 24 0" fill="none" stroke="#fff" stroke-width="3" opacity=".55"/>
+        <circle cx="116" cy="86" r="12" fill="#ffcf7d"/>
+        <circle cx="118" cy="101" r="12" fill="#a9dccd"/>
+        <circle cx="90" cy="124" r="14" fill="#c9b6ee"/>
+        <circle cx="116" cy="132" r="11" fill="#ffb3a6"/>
+        <circle cx="132" cy="117" r="7" fill="#ffd7e4"/>
+        <circle cx="78" cy="146" r="8" fill="#ffe0a8"/>
+        <rect x="50" y="66" width="8" height="86" rx="4" fill="#fff" opacity=".75"/>
+      </svg>
+      <div><span class="kicker">SWEET TEST</span></div>
+      <h1>你是什么口味的糖<span class="dot">。</span></h1>
+      <p class="cover-sub">有人甜得直接，有人甜得带刺。<br>20 道题，拆开你的糖纸看看。</p>
+      <button class="cta" id="startBtn">开始测试</button>
+      <div class="cover-links">
+        <button class="linkbtn" id="toGalHome">翻一翻糖果图鉴 · 32 种</button>
+      </div>
+    </div>
+    <div class="cover-foot">仅供娱乐 · 结果没有好坏</div>
+  </section>
+
+  <!-- ===== 视图：答题 ===== -->
+  <section id="v-quiz" class="view">
+    <div class="quiz-top">
+      <button class="back" id="backBtn" aria-label="返回">‹</button>
+      <div class="count"><b id="curNo">1</b> / 20</div>
+    </div>
+    <div class="track"><i id="trackBar" style="width:5%"></i></div>
+    <div class="segbar" id="segbar"></div>
+    <div class="qbox">
+      <div class="qtext" id="qText"></div>
+      <div class="qhint">凭第一感觉选，别想太久</div>
+    </div>
+    <div class="opts" id="opts"></div>
+    <div class="quiz-tip">选完自动跳下一题，可回上一题改答案</div>
+  </section>
+
+  <!-- ===== 视图：结果 ===== -->
+  <section id="v-result" class="view">
+    <div class="res-head">
+      <div class="res-eyebrow">YOUR CANDY</div>
+    </div>
+    <div class="hero">
+      <div class="candy-badge" id="resBadge"></div>
+      <div class="res-name" id="resName"></div>
+      <div class="res-tag" id="resTag"></div>
+      <div class="sim-pill"><span>相似度</span><b id="resSim">—</b><span>%</span></div>
+    </div>
+
+    <div class="sect">
+      <div class="sect-title"><i></i>性格底色<em>TASTE</em></div>
+      <div class="desc-text" id="resDesc"></div>
+    </div>
+
+    <div class="sect">
+      <div class="sect-title"><i></i>你会做的事<em>HABITS</em></div>
+      <ul class="dos" id="resDos"></ul>
+    </div>
+
+    <div class="sect">
+      <div class="sect-title"><i></i>别人眼里的你<em>OTHERS</em></div>
+      <div class="quote" id="resSocial"></div>
+      <div class="care" id="resCare" style="margin-top:12px"></div>
+    </div>
+
+    <div class="sect">
+      <div class="sect-title"><i></i>你的口味配方<em>FLAVOR</em></div>
+      <div class="bars" id="resBars"></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn solid" id="shareBtn">生成结果分享图</button>
+      <button class="btn line" id="copyBtn">复制结果文案</button>
+      <button class="btn ghost" id="againBtn">再测一次</button>
+      <button class="btn line" id="toGalRes">看看别的糖长什么样</button>
+    </div>
+    <div class="res-foot">仅供娱乐 · 结果没有好坏</div>
+  </section>
+
+  <!-- ===== 视图：图鉴 ===== -->
+  <section id="v-gallery" class="view">
+    <div class="gal-top">
+      <button class="back" id="galBack" aria-label="返回">‹</button>
+      <div class="gal-title">糖果图鉴</div>
+    </div>
+    <div class="chips" id="galChips"></div>
+    <div class="grid" id="galGrid"></div>
+    <div class="gal-note">点任意一颗糖，可以看它的完整口味档案<br>测出来的那颗，就藏在这里面</div>
+  </section>
+
+</div>
+
+<!-- ===== 分享浮层 ===== -->
+<div class="share" id="shareLayer">
+  <div class="share-inner">
+    <img id="shareImg" alt="结果分享图" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+    <div class="share-tip" id="shareTip">长按图片可保存到相册</div>
+    <div class="share-btns">
+      <button class="primary" id="dlBtn">保存图片</button>
+      <button id="closeShare">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= 数据 ================= */
+var AXES = [
+  {k:'sweet', n:'甜度', c:'#ef5f7e'},
+  {k:'sour',  n:'酸度', c:'#f2a93b'},
+  {k:'milky', n:'奶感', c:'#d3a97f'},
+  {k:'cool',  n:'清凉', c:'#5bb6c9'},
+  {k:'fizz',  n:'气泡', c:'#9b7ede'},
+  {k:'deep',  n:'醇厚', c:'#8c6a58'}
+];
+var CATS = ['日常','情绪','相处','心里'];
+
+var QS = [
+/* --- 日常 --- */
+{c:0,q:'早上闹钟响到第三遍，你一般——',o:[
+  {t:'一秒坐起，今天必须支棱',w:{cool:3,fizz:2}},
+  {t:'再躺五分钟，跟被子谈判',w:{milky:3,sweet:2}},
+  {t:'先摸手机，刷一圈再说',w:{fizz:3,sweet:2}},
+  {t:'其实早醒了，躺着想事情',w:{deep:3,cool:2}}
+]},
+{c:0,q:'周末一整天没人约，你会——',o:[
+  {t:'睡到自然醒，随便过',w:{milky:3,cool:2}},
+  {t:'出门走走，去哪都行',w:{fizz:3,cool:2}},
+  {t:'把想做的事一件件清掉',w:{deep:3,cool:2}},
+  {t:'主动约人，哪怕只吃个饭',w:{sweet:3,milky:2}}
+]},
+{c:0,q:'逛超市，你最容易停在哪一排——',o:[
+  {t:'新品货架，什么都想试',w:{fizz:3,sour:2}},
+  {t:'老牌子的那一排，闭眼买',w:{deep:3,milky:2}},
+  {t:'水果区，看着就开心',w:{sweet:3,cool:2}},
+  {t:'随手拿，买完就走',w:{cool:3,deep:2}}
+]},
+{c:0,q:'你手机相册里最多的是——',o:[
+  {t:'和朋友一起的合照',w:{sweet:3,fizz:2}},
+  {t:'天空、花、路边的猫',w:{deep:3,sweet:2}},
+  {t:'备忘录截图和待办清单',w:{cool:3,deep:2}},
+  {t:'自拍和奇怪的表情包',w:{fizz:3,sour:2}}
+]},
+{c:0,q:'突然多出一下午空闲，你——',o:[
+  {t:'立刻找人一起玩',w:{fizz:3,sweet:2}},
+  {t:'一个人去看一场电影',w:{cool:3,deep:2}},
+  {t:'回家躺着，什么都不干',w:{milky:3,cool:2}},
+  {t:'把拖了很久的事做掉',w:{deep:3,cool:2}}
+]},
+/* --- 情绪 --- */
+{c:1,q:'被人误解了，你第一反应是——',o:[
+  {t:'当场解释清楚，一句不让',w:{sour:3,fizz:2}},
+  {t:'懒得争，转身走开',w:{cool:3,deep:2}},
+  {t:'笑着打个岔，心里记着',w:{sweet:3,sour:2}},
+  {t:'回去躺着，反复想那句话',w:{milky:3,deep:2}}
+]},
+{c:1,q:'心情很差的时候，你最想——',o:[
+  {t:'找人说话，说很久',w:{milky:3,sweet:2}},
+  {t:'一个人待着，谁也别来',w:{cool:3,deep:2}},
+  {t:'出门暴走，或者跑一场',w:{fizz:3,cool:2}},
+  {t:'吃点甜的，很认真地吃',w:{sweet:3,deep:2}}
+]},
+{c:1,q:'你生气的时候通常——',o:[
+  {t:'当场说完，说完就过',w:{sour:3,fizz:2}},
+  {t:'冷下来，很久不说话',w:{cool:3,deep:2}},
+  {t:'嘴上说没事，脸色藏不住',w:{sour:3,milky:2}},
+  {t:'自己消化，第二天就好了',w:{deep:3,sweet:2}}
+]},
+{c:1,q:'收到一句很真诚的夸奖，你会——',o:[
+  {t:'开心一整天，还想讲给别人听',w:{fizz:3,sweet:2}},
+  {t:'有点不好意思，回一句谢谢',w:{sweet:3,milky:2}},
+  {t:'心想他是不是有事求我',w:{sour:3,cool:2}},
+  {t:'悄悄记下来，难过时拿出来看',w:{deep:3,milky:2}}
+]},
+{c:1,q:'深夜情绪上来了，你会——',o:[
+  {t:'发条朋友圈，或者找人聊',w:{fizz:3,milky:2}},
+  {t:'戴上耳机，一首歌单曲循环',w:{deep:3,cool:2}},
+  {t:'写点什么，写完就删掉',w:{sour:3,deep:2}},
+  {t:'关灯睡觉，明天再说',w:{cool:3,sweet:2}}
+]},
+/* --- 相处 --- */
+{c:2,q:'第一次见一群人，你多半——',o:[
+  {t:'主动开口，先把气氛搞热',w:{fizz:3,sweet:2}},
+  {t:'先看一圈，找到能聊的人',w:{cool:3,deep:2}},
+  {t:'待在熟人旁边，不太说话',w:{milky:3,cool:2}},
+  {t:'用一两句话让人记住你',w:{sour:3,fizz:2}}
+]},
+{c:2,q:'朋友难过地来找你，你会——',o:[
+  {t:'什么都不问，先陪着',w:{sweet:3,milky:2}},
+  {t:'直接给方案，帮他把事解决',w:{cool:3,deep:2}},
+  {t:'说两句狠话，把他骂醒',w:{sour:3,fizz:2}},
+  {t:'讲个笑话，先让他笑出来',w:{fizz:3,sweet:2}}
+]},
+{c:2,q:'你最难忍受哪种人——',o:[
+  {t:'磨磨唧唧，一句话说三遍',w:{sour:3,cool:2}},
+  {t:'冷冰冰，一点人情味都没有',w:{sweet:3,milky:2}},
+  {t:'什么都要管着你',w:{cool:3,sour:2}},
+  {t:'说话不算数，还觉得没事',w:{deep:3,sour:2}}
+]},
+{c:2,q:'一群人商量去哪吃，你——',o:[
+  {t:'直接给方案，别浪费时间',w:{cool:3,deep:2}},
+  {t:'都行，你们定，我跟着',w:{sweet:3,milky:2}},
+  {t:'抛几个好玩的地方，把人说动',w:{fizz:3,sour:2}},
+  {t:'负责挑，挑到大家都满意',w:{deep:3,sweet:2}}
+]},
+{c:2,q:'一段关系里，你最想要的是——',o:[
+  {t:'有人一直陪着你',w:{milky:3,sweet:2}},
+  {t:'各自自由，互不打扰',w:{cool:3,deep:2}},
+  {t:'有来有回，永远聊得起来',w:{fizz:3,deep:2}},
+  {t:'稳稳当当，说很久就很久',w:{deep:3,milky:2}}
+]},
+/* --- 心里 --- */
+{c:3,q:'别人夸你，你更想听到哪句——',o:[
+  {t:'你真好相处',w:{sweet:3,milky:2}},
+  {t:'你很有想法',w:{deep:3,cool:2}},
+  {t:'你太有意思了',w:{fizz:3,sour:2}},
+  {t:'你很清醒，也很靠谱',w:{cool:3,deep:2}}
+]},
+{c:3,q:'你藏得最深的那个秘密是——',o:[
+  {t:'其实我很容易心软',w:{sweet:3,milky:2}},
+  {t:'其实我很怕被落下',w:{milky:3,sour:2}},
+  {t:'其实我谁都不太信',w:{cool:3,sour:2}},
+  {t:'其实我很想被看见',w:{fizz:3,sweet:2}}
+]},
+{c:3,q:'你偷偷坚持的一件事是——',o:[
+  {t:'每天记录一点什么',w:{deep:3,milky:2}},
+  {t:'定期清空相册和聊天记录',w:{cool:3,deep:2}},
+  {t:'时不时给自己买点小东西',w:{sweet:3,fizz:2}},
+  {t:'学一个没人知道的技能',w:{deep:3,sour:2}}
+]},
+{c:3,q:'如果能改掉一个毛病，你选——',o:[
+  {t:'太容易上头',w:{fizz:3,sweet:2}},
+  {t:'太爱憋着，什么都不说',w:{cool:3,milky:2}},
+  {t:'太在意别人怎么看我',w:{sweet:3,sour:2}},
+  {t:'太挑，什么都不太满意',w:{sour:3,deep:2}}
+]},
+{c:3,q:'你希望别人最后记住你——',o:[
+  {t:'和你在一起很开心',w:{fizz:3,sweet:2}},
+  {t:'你很温柔，也很暖',w:{sweet:3,milky:2}},
+  {t:'你很有分寸，让人舒服',w:{cool:3,deep:2}},
+  {t:'你很难被替代',w:{deep:3,sour:2}}
+]}
+];
+
+/* 结果池：p = [甜, 酸, 奶, 凉, 气泡, 醇] */
+var FLAVORS = [
+{name:'草莓牛奶糖',emoji:'🍓',cat:'甜系',color:'#ffe0e7',p:[92,18,82,25,45,40],
+ tag:'甜得毫无攻击性',
+ desc:'你是那种一开口就让人放松的糖。说话轻声，笑起来眼睛先弯，一群人吵起来时会下意识去看你的脸色。你不抢戏，但场子里少了你，就少了一半温度。',
+ dos:['记得住别人随口说的小事','别人难过时先递纸巾，再讲道理','一个人也能把日子过得软软的'],
+ social:'朋友说你在的时候，连空气都变甜了。',
+ care:'心软不是错，但别把自己的那份甜全分出去。'},
+{name:'大白兔奶糖',emoji:'🥛',cat:'甜系',color:'#f4ece2',p:[82,8,94,18,30,55],
+ tag:'一闻就是小时候的味道',
+ desc:'你身上有种旧毛衣的安全感，不新潮，但谁都愿意靠近。你不擅长说漂亮话，关心都藏在“吃了吗”“早点睡”这种句子里。',
+ dos:['把好吃的留到最后一口','旧东西舍不得扔','默默记住每个人的口味'],
+ social:'别人说你稳，其实你只是懒得折腾。',
+ care:'别总当那个不动声色的人，偶尔也说说你想要什么。'},
+{name:'焦糖太妃糖',emoji:'🍮',cat:'甜系',color:'#f7e2cd',p:[78,12,72,22,25,82],
+ tag:'慢热，但一热就很长',
+ desc:'第一眼你有点距离感，聊上三次才发现你话不少。你信长期，不信热闹，能陪你走很久的人不多，但每一个都很稳。',
+ dos:['做决定前想很久','答应的事一定做到','愿意深夜和人聊很深的话题'],
+ social:'刚认识的人觉得你冷，熟的人知道你只是慢。',
+ care:'别把“再等等”变成习惯，有些机会不等慢热的人。'},
+{name:'蜂蜜柚子糖',emoji:'🍯',cat:'甜系',color:'#fbeccd',p:[78,48,38,42,50,48],
+ tag:'甜里藏着一点清醒的酸',
+ desc:'你对人好，但心里有杆秤。能照顾别人的情绪，也能一眼看出谁在演。你不吵不闹，只是默默把距离调好。',
+ dos:['一边安慰一边给建议','看破不说破','对不值得的人迅速降温'],
+ social:'朋友说你温柔又有分寸，其实你只是不想浪费感情。',
+ care:'别把懂事当成本分，你也可以直接说不。'},
+{name:'桂花糖',emoji:'🌼',cat:'甜系',color:'#fdf0d3',p:[72,15,42,38,32,72],
+ tag:'安静，但一直在香',
+ desc:'你不显眼，却让人记得住。喜欢有季节感的东西，愿意为一碗热汤、一阵风停下来。你的好是慢的，得相处一阵才知道。',
+ dos:['一个人散步很久','收集好看但没用的小东西','记得每个节气该吃什么'],
+ social:'你不主动，但别人总想再约你一次。',
+ care:'别把所有心事都发酵成怀旧。'},
+{name:'椰奶软糖',emoji:'🥥',cat:'甜系',color:'#f3ece0',p:[70,10,80,45,30,52],
+ tag:'松松散散的温柔',
+ desc:'你有一种不着急的气场，别人焦虑时看你两眼就平静了。你不太争，觉得舒服比赢重要。',
+ dos:['能躺就不坐','旅行不太做攻略','对谁都很客气'],
+ social:'和你待着像在度假，什么都不用想。',
+ care:'松弛很好，但重要的事，记得用力一次。'},
+{name:'红豆牛奶糖',emoji:'🍬',cat:'甜系',color:'#f6e3e0',p:[72,10,78,25,25,68],
+ tag:'念念不忘的那种甜',
+ desc:'你记性太好，尤其记人。一首歌、一家店、一句没说完的话，都能在你心里放很多年。你的温柔是带年代的。',
+ dos:['聊天记录一条都不删','会突然想起很久以前的人','听老歌听到发呆'],
+ social:'别人说你重感情，其实你只是舍不得。',
+ care:'有些人已经翻篇了，你也可以。'},
+
+{name:'柠檬硬糖',emoji:'🍋',cat:'酸系',color:'#fdf3c4',p:[42,90,15,75,60,32],
+ tag:'嘴上带刺，心里回甜',
+ desc:'你说话直，反应快，不给人留虚假的余地。第一口是酸的，含一会儿才发现你其实很好。你讨厌敷衍，也讨厌被敷衍。',
+ dos:['当场怼回去，绝不过夜','嘴上嫌弃，手上帮忙','对越熟的人越凶'],
+ social:'不熟的人有点怕你，熟了的人离不开你的清醒。',
+ care:'别总用最狠的话保护自己，别人不一定听得出你的软。'},
+{name:'话梅糖',emoji:'🍑',cat:'酸系',color:'#f3ded4',p:[35,86,22,52,35,62],
+ tag:'咸咸酸酸，全懂但不说',
+ desc:'你看人很准，很多事一眼就明白，只是懒得讲。心里戏比谁都多，脸上比谁都平。你不轻易评价谁，但心里早有一份名单。',
+ dos:['听人说话时默默分析','把情绪嚼碎了再咽下去','对真心的人异常照顾'],
+ social:'有人觉得你难懂，其实你只是没遇到值得说的人。',
+ care:'藏着的东西放太久会更酸，偶尔吐出来。'},
+{name:'山楂片',emoji:'🍒',cat:'酸系',color:'#fbe0d6',p:[45,82,10,32,55,45],
+ tag:'直球，很冲，但很真',
+ desc:'你不太会绕弯，喜欢就说喜欢，不行就摇头。别人还在客气，你已经把话说到点上了。你不是脾气差，你是懒得演。',
+ dos:['有话当场说','喜欢和讨厌都写在脸上','一句话就能把气氛点着'],
+ social:'有人说你冲，但没人说你不真诚。',
+ care:'真话也可以软着讲，效果一样好。'},
+{name:'青苹果软糖',emoji:'🍏',cat:'酸系',color:'#eef4d6',p:[50,70,20,62,55,32],
+ tag:'干干净净的倔',
+ desc:'你清爽、直接，有点小骄傲。不喜欢黏糊的关系，也不喜欢别人替你决定。你有原则，边界画得清楚，但不伤人。',
+ dos:['说不要就是不要','喜欢清爽的人和事','一个人也走得很好'],
+ social:'别人说你有主见，其实你只是不想将就。',
+ care:'原则之外留一点余地，人会轻松很多。'},
+{name:'薄荷糖',emoji:'❄️',cat:'酸系',color:'#e2f2f4',p:[35,26,8,95,45,38],
+ tag:'清醒到有点冷',
+ desc:'你很冷静，情绪不太外露，别人还在慌，你已经想好三步。你尊重界线，也不允许别人踩线。你不冷血，只是把感受放得比较里面。',
+ dos:['一开口就把问题理清','不参与八卦','拒绝得很干净，不拖泥带水'],
+ social:'有人说你难靠近，其实你只是不喜欢无效热闹。',
+ care:'偶尔让人看到你的在意，关系才不会凉。'},
+{name:'西瓜泡泡糖',emoji:'🍉',cat:'气泡系',color:'#fbe3e6',p:[66,16,22,58,82,20],
+ tag:'三分钟热度，但很快乐',
+ desc:'你身上有夏天的劲儿，想到什么就去做，快乐来得快也散得快。你不太记仇，也不太记事，活得比大多数人都轻。',
+ dos:['心血来潮立刻出发','一天能换三个兴趣','把无聊的场合玩出花'],
+ social:'朋友说跟你在一起，永远不会无聊。',
+ care:'把一件小事做久一点，你会更厉害。'},
+{name:'葡萄气泡糖',emoji:'🍇',cat:'气泡系',color:'#efe1f6',p:[60,42,15,55,86,25],
+ tag:'气氛担当，嘴停不下来',
+ desc:'你是那种一进场就能把话接住的人，梗多，反应快，谁都愿意跟你聊。你看起来没心没肺，其实很会读空气。',
+ dos:['一句话把冷场救回来','记得每个人的梗','一个人的时候突然很安静'],
+ social:'别人以为你永远开心，只有你知道那也是力气。',
+ care:'不用一直搞笑，安静也是你的权利。'},
+{name:'跳跳糖',emoji:'🍬',cat:'气泡系',color:'#ffe7cf',p:[72,32,12,50,95,15],
+ tag:'电量满格，停不下来',
+ desc:'你的能量很外放，想法一个接一个，行动比思考快。你容易被好玩的事点燃，也容易突然没电。你的快乐很有感染力。',
+ dos:['想到就说，说完就做','一天冒出十个新点子','把正经事聊成段子'],
+ social:'朋友说你是人形充电宝，就是有点吵。',
+ care:'留一点空白给自己充电，别一直开着。'},
+{name:'可乐软糖',emoji:'🥤',cat:'气泡系',color:'#f6e0d2',p:[60,46,15,52,85,30],
+ tag:'又甜又飒，一口就有味',
+ desc:'你嘴上有味，心里有数。爱开玩笑，也不怕顶回去。你说的话常常让人笑完还想一下。你不装，也不允许别人装。',
+ dos:['一句话戳中要害','用玩笑说真心话','对过分的人毫不客气'],
+ social:'别人说你不好惹，其实你很好相处，只要你真诚。',
+ care:'有人接不住你的锋芒，稍微收一点。'},
+{name:'彩虹棒棒糖',emoji:'🍭',cat:'气泡系',color:'#fde6ef',p:[86,20,30,32,76,20],
+ tag:'天真，爱做梦',
+ desc:'你心里的那个小孩保护得很好。喜欢漂亮的东西，相信好事会发生，也愿意为一点小惊喜高兴半天。你的世界是彩色的。',
+ dos:['为一片好看的云停下来','收集可爱但没用的小东西','很认真地许愿'],
+ social:'朋友说你像小孩，其实你只是没被生活磨掉。',
+ care:'梦要做，日子也要落地，两样都要。'},
+{name:'棉花糖',emoji:'☁️',cat:'气泡系',color:'#f7f2f4',p:[90,6,52,12,40,15],
+ tag:'软到没有棱角',
+ desc:'你怎么都行，谁都能商量，脾气好像永远是温的。你不是没想法，只是不想让气氛变差。你的柔软让身边的人都松下来。',
+ dos:['总是说“都行”“你决定”','被欺负了也不太会还嘴','抱一下气就消了'],
+ social:'大家说你最好说话，也最容易忽略你。',
+ care:'你也有不喜欢的事，说一次试试。'},
+{name:'爆米花糖',emoji:'🍿',cat:'气泡系',color:'#fbeed6',p:[64,15,25,30,80,25],
+ tag:'人越多，你越亮',
+ desc:'你在热闹里才完全打开，人越多点子越多。你喜欢成为笑点，也喜欢把大家聚在一起。安静下来的时候，你反而有点不自在。',
+ dos:['一开口就能把人聚起来','玩的时候最放得开','散场后突然空落落的'],
+ social:'朋友说你是场子的开关。',
+ care:'一个人也能玩得开心，是你要练的本事。'},
+{name:'青柠汽水糖',emoji:'🍋',cat:'气泡系',color:'#e9f4e2',p:[56,62,10,70,70,20],
+ tag:'清爽带刺，酷酷的',
+ desc:'你有种不动声色的酷，说话干脆，不解释太多。你不爱黏人，也不喜欢被黏，但认定的朋友，你比谁都靠得住。',
+ dos:['拒绝得很利落','说话不爱带表情包','关键时刻特别靠得住'],
+ social:'别人说你高冷，熟人知道你只是话少。',
+ care:'偶尔示弱一下，没人会觉得你不行。'},
+
+{name:'咖啡糖',emoji:'☕',cat:'醇系',color:'#eaded4',p:[45,35,30,40,20,90],
+ tag:'越聊越上头',
+ desc:'你慢，稳，有层次。不爱寒暄，喜欢直接的深聊。你的想法比说出来的多，理解你的人不多，但都留得很久。',
+ dos:['喜欢深夜的长对话','对肤浅的话题没耐心','一件事能想很久'],
+ social:'第一次见面觉得你冷淡，第三次见面觉得你有趣。',
+ care:'别用“你不懂”把人挡在外面，试着多讲两句。'},
+{name:'黑巧克力',emoji:'🍫',cat:'醇系',color:'#e3d4c9',p:[25,45,15,45,15,95],
+ tag:'高冷，有品位，不解释',
+ desc:'你对质感有要求，宁可少也不将就。不太合群，也不太在乎。别人觉得你难懂，其实你只是不想把时间花在不喜欢的事上。',
+ dos:['一个人看展、看电影','对烂东西毫不留情','很少发朋友圈'],
+ social:'有人说你装，懂你的人知道那叫认真。',
+ care:'你的标准很高，但别用它去量别人的人生。'},
+{name:'抹茶糖',emoji:'🍵',cat:'醇系',color:'#e6efdd',p:[42,26,45,55,25,80],
+ tag:'安静，心里有秩序',
+ desc:'你内敛，克制，喜欢干净的东西和有节奏的生活。你不争，但心里有很清楚的答案。你的情绪像温水，不烫人，也不凉人。',
+ dos:['把生活安排得有条理','一个人喝茶发呆','不喜欢临时改计划'],
+ social:'朋友说你身上有种“待着就舒服”的静。',
+ care:'计划之外的好事也不少，允许一点意外。'},
+{name:'黑糖姜糖',emoji:'🍬',cat:'醇系',color:'#eddad0',p:[66,15,25,30,20,85],
+ tag:'靠谱到让人放心',
+ desc:'你像冬天里那杯热姜茶，不好看，但真的管用。别人遇事第一个想到你，你也习惯把事情扛下来。',
+ dos:['别人有事你第一个到','答应的事从不拖延','感冒了先照顾别人'],
+ social:'大家说你是队伍里的定心丸。',
+ care:'你也可以偶尔不靠谱，世界不会塌。'},
+{name:'牛轧糖',emoji:'🍪',cat:'醇系',color:'#f7ecd9',p:[70,10,66,20,30,70],
+ tag:'温柔，但有韧性',
+ desc:'你看起来软，其实咬得动。对人温和，对原则不让。你不喜欢冲突，但真到关键时刻，你比谁都站得稳。',
+ dos:['好说话，但有底线','该顶的时候一句不退','把关系维护得很稳'],
+ social:'别人以为你脾气好，其实你只是不想吵。',
+ care:'你的坚持要说出来，不然别人当你没意见。'},
+{name:'麦芽糖',emoji:'🍯',cat:'醇系',color:'#f6e6c9',p:[80,6,40,15,25,74],
+ tag:'老派，长情，慢慢来',
+ desc:'你恋旧，喜欢有年头的味道和关系。你不追新，慢慢把日子熬出味。你的好需要时间，一旦认定了就很久。',
+ dos:['同一家店能吃很多年','留着手写的信和旧票根','话不多，但一直在'],
+ social:'朋友说你不像这个年代的人，你笑笑不解释。',
+ care:'新东西不一定差，试试看。'},
+{name:'枇杷润喉糖',emoji:'🍃',cat:'醇系',color:'#e9f0e2',p:[52,22,32,64,25,60],
+ tag:'安静治愈，会听人说话',
+ desc:'你身上有种安抚力，不抢话，不评判，别人说着说着就平静了。你不太表达自己，但一直稳稳地在。',
+ dos:['安静听完再回应','记得别人说过的细节','不轻易评价任何人'],
+ social:'大家说有心事，第一个想找你。',
+ care:'你听得太多，也要有人听你说。'},
+{name:'咸柠糖',emoji:'🍊',cat:'酸系',color:'#fdeedb',p:[45,66,15,50,48,56],
+ tag:'又咸又甜，猜不透',
+ desc:'你身上有矛盾感，一会儿暖一会儿冷，让人摸不准。其实你只是不被一种情绪定义。你觉得有趣，比正确重要。',
+ dos:['一本正经地开玩笑','观点随时能换一边','喜欢像谜一样的人'],
+ social:'有人说你难搞，其实是没跟上你的节奏。',
+ care:'别人不一定玩得动你的反话，偶尔直说。'},
+{name:'玫瑰糖',emoji:'🌹',cat:'甜系',color:'#fbe1e6',p:[76,20,42,42,38,60],
+ tag:'讲究氛围的浪漫派',
+ desc:'你在意形式，也在意心意。会为一场好看的日落感动，也会为一句不走心的话失望。你相信爱情，也相信仪式感。',
+ dos:['准备很用心的礼物','记得每一个纪念日','把普通的晚上过成节日'],
+ social:'朋友说你活得像电影，其实你只是不肯将就。',
+ care:'氛围很重要，但别让期待压到真实的人身上。'},
+{name:'酸奶软糖',emoji:'🥛',cat:'甜系',color:'#f4f0ea',p:[56,56,84,34,35,36],
+ tag:'甜甜的，有点小情绪',
+ desc:'你对人亲近，但情绪起伏也明显。喜欢就黏着，不舒服就写在脸上。你不装开心，也不擅长隐藏。',
+ dos:['开心的时候特别黏人','不高兴就安静下来','一会儿好一会儿气'],
+ social:'朋友说你像天气，晴雨都很明显。',
+ care:'把小情绪说出来，比闷着好。'},
+{name:'薄荷巧克力',emoji:'🍫',cat:'醇系',color:'#e4eeea',p:[42,30,40,80,25,70],
+ tag:'外冷内软',
+ desc:'你表面是凉的，里面是甜的。不熟的时候话很少，熟了会突然很黏。你的温柔，要靠近才尝得到。',
+ dos:['对陌生人礼貌但疏远','熟了之后反差很大','喜欢冷静但有趣的东西'],
+ social:'别人说你高冷，只有几个人知道你会撒娇。',
+ care:'别让“等熟了再说”错过值得的人。'},
+{name:'白桃乌龙糖',emoji:'🍑',cat:'甜系',color:'#fbe9ec',p:[64,26,35,50,45,66],
+ tag:'清清淡淡，后味很长',
+ desc:'你不浓烈，也不寡淡。说话有分寸，做事有节奏，喜欢一个人不会挂在嘴上，但会一直在。你的好要慢慢品。',
+ dos:['对喜欢的人很安静地好','不喜欢把话说满','记得住别人爱喝什么'],
+ social:'朋友说你像一杯温茶，越到后面越舒服。',
+ care:'有些话不说，对方真的猜不到。'}
+];
+
+/* ================= emoji 兼容检测 ================= */
+var EMOJI_OK = (function(){
+  try{
+    if(typeof document === 'undefined' || typeof window === 'undefined') return function(){return true;};
+    var cv = document.createElement('canvas');
+    cv.width = cv.height = 48;
+    var ctx = cv.getContext('2d', {willReadFrequently:true});
+    if(!ctx) return function(){return true;};
+    function sig(ch){
+      ctx.clearRect(0,0,48,48);
+      ctx.font = '40px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Android Emoji",sans-serif';
+      ctx.textBaseline = 'middle'; ctx.textAlign = 'center'; ctx.fillStyle = '#000';
+      ctx.fillText(ch, 24, 24);
+      var d = ctx.getImageData(0,0,48,48).data, n = 0, h = 0;
+      for(var i=0;i<d.length;i+=4){
+        if(d[i+3] > 0){ n++; h = (h*31 + d[i] + d[i+1]*7 + d[i+2]*13) >>> 0; }
+      }
+      return n + ':' + h;
+    }
+    var ctrl = [sig('\uFFFF'), sig('\uE000'), sig('\uFFFD')];
+    var cache = {};
+    return function(ch){
+      if(Object.prototype.hasOwnProperty.call(cache, ch)) return cache[ch];
+      var s = sig(ch);
+      var ok = ctrl.indexOf(s) < 0 && parseInt(s.split(':')[0],10) > 0;
+      cache[ch] = ok;
+      return ok;
+    };
+  }catch(e){ return function(){return true;}; }
+})();
+
+function emoChar(f){ return EMOJI_OK(f.emoji) ? f.emoji : f.name.charAt(0); }
+function badgeHTML(f, cls){
+  var ok = EMOJI_OK(f.emoji);
+  return '<div class="candy-badge ' + (cls||'') + '" style="background:linear-gradient(150deg,#fff,' + f.color + ')">' +
+         (ok ? '<span>' + f.emoji + '</span>' : '<span class="txt">' + f.name.charAt(0) + '</span>') +
+         '</div>';
+}
+
+/* ================= 状态与路由 ================= */
+var S = {i:0, ans:[], res:null, galCat:'全部'};
+var $ = function(id){ return document.getElementById(id); };
+
+function show(name){
+  ['home','quiz','result','gallery'].forEach(function(k){
+    $('v-' + k).classList.toggle('on', k === name);
+  });
+  window.scrollTo(0,0);
+  if(name === 'quiz') renderQuiz();
+  if(name === 'gallery') renderGallery();
+}
+function go(name){
+  try{ history.replaceState(null,'','#' + name); }catch(e){}
+  show(name);
+}
+
+/* ================= 答题 ================= */
+function renderQuiz(){
+  var q = QS[S.i];
+  $('curNo').textContent = S.i + 1;
+  $('trackBar').style.width = Math.round((S.i + 1) / QS.length * 100) + '%';
+  var seg = '';
+  for(var i=0;i<CATS.length;i++){
+    seg += '<b class="' + (i === q.c ? 'on' : '') + '">' + CATS[i] + '</b>';
+  }
+  $('segbar').innerHTML = seg;
+  $('qText').textContent = q.q;
+  var html = '';
+  var letters = ['A','B','C','D'];
+  for(var j=0;j<q.o.length;j++){
+    var sel = S.ans[S.i] === j;
+    html += '<button class="opt' + (sel ? ' sel' : '') + '" data-opt="' + j + '">' +
+            '<span class="k">' + letters[j] + '</span>' +
+            '<span class="t">' + q.o[j].t + '</span></button>';
+  }
+  $('opts').innerHTML = html;
+  var all = $('opts').querySelectorAll('.opt');
+  for(var k=0;k<all.length;k++){
+    all[k].addEventListener('click', onPick);
+  }
+}
+var locked = false;
+function onPick(e){
+  if(locked) return;
+  var btn = e.currentTarget;
+  var idx = parseInt(btn.getAttribute('data-opt'), 10);
+  S.ans[S.i] = idx;
+  S.ans.length = Math.max(S.ans.length, S.i + 1);
+  var all = $('opts').querySelectorAll('.opt');
+  for(var i=0;i<all.length;i++){ all[i].classList.toggle('sel', i === idx); }
+  locked = true;
+  setTimeout(function(){
+    locked = false;
+    if(S.i < QS.length - 1){ S.i++; renderQuiz(); window.scrollTo(0,0); }
+    else { finish(); }
+  }, 190);
+}
+function prev(){
+  if(S.i > 0){ S.i--; renderQuiz(); }
+  else { go('home'); }
+}
+
+/* ================= 计算 ================= */
+function compute(){
+  var totals = {}, max = {};
+  AXES.forEach(function(a){ totals[a.k] = 0; max[a.k] = 0; });
+  QS.forEach(function(q, qi){
+    AXES.forEach(function(a){
+      var m = 0;
+      q.o.forEach(function(o){ m = Math.max(m, o.w[a.k] || 0); });
+      max[a.k] += m;
+    });
+    var sel = q.o[S.ans[qi] || 0];
+    AXES.forEach(function(a){ totals[a.k] += (sel.w[a.k] || 0); });
+  });
+  var u = {};
+  AXES.forEach(function(a){
+    u[a.k] = max[a.k] ? Math.round(totals[a.k] / max[a.k] * 100) : 0;
+  });
+  /* 用“形状”而不是“绝对高低”来配糖：
+     六维先各自归一，再转成 z 分数，这样每种糖的起伏节奏才有区分度 */
+  function zscore(arr){
+    var m = 0, i;
+    for(i=0;i<arr.length;i++) m += arr[i];
+    m = m / arr.length;
+    var v = 0;
+    for(i=0;i<arr.length;i++){ var d = arr[i] - m; v += d * d; }
+    var s = Math.sqrt(v / arr.length) || 1;
+    var out = [];
+    for(i=0;i<arr.length;i++) out.push((arr[i] - m) / s);
+    return out;
+  }
+  var vals = [], bi;
+  for(bi=0;bi<AXES.length;bi++) vals.push(u[AXES[bi].k]);
+  var zu = zscore(vals);
+
+  var best = FLAVORS[0], bestSim = -1;
+  FLAVORS.forEach(function(f){
+    var zf = zscore(f.p);
+    var sum = 0;
+    for(var i=0;i<zu.length;i++){ var d = zu[i] - zf[i]; sum += d * d; }
+    var dist = Math.sqrt(sum / zu.length);
+    var sim = Math.max(61, Math.min(97, Math.round(100 - dist * 21)));
+    if(sim > bestSim){ bestSim = sim; best = f; }
+  });
+  return {u:u, flavor:best, sim:bestSim};
+}
+function finish(){
+  if(S.ans.length < QS.length){
+    for(var i=0;i<QS.length;i++){ if(S.ans[i] === undefined) S.ans[i] = 0; }
+  }
+  S.res = compute();
+  S.realRes = S.res;
+  go('result');
+  renderResult(S.res);
+}
+
+/* ================= 结果渲染 ================= */
+function renderResult(res, preview){
+  var f = res.flavor, u = res.u;
+  var badge = $('resBadge');
+  badge.style.background = 'linear-gradient(150deg,#fff,' + f.color + ')';
+  badge.innerHTML = EMOJI_OK(f.emoji)
+    ? '<span>' + f.emoji + '</span>'
+    : '<span class="txt">' + f.name.charAt(0) + '</span>';
+  $('resName').textContent = f.name;
+  $('resTag').textContent = f.tag;
+  if(preview){
+    $('resSim').textContent = '—';
+    document.querySelector('.sim-pill').style.display = 'none';
+  }else{
+    document.querySelector('.sim-pill').style.display = '';
+    $('resSim').textContent = res.sim;
+  }
+  $('resDesc').textContent = f.desc;
+  var dos = '';
+  f.dos.forEach(function(t){ dos += '<li><span class="dot"></span><span>' + t + '</span></li>'; });
+  $('resDos').innerHTML = dos;
+  $('resSocial').textContent = f.social;
+  $('resCare').innerHTML = '<b>小提醒 · </b>' + f.care.replace(/< b>/g,'');
+  var bars = '';
+  AXES.forEach(function(a){
+    bars += '<div class="bar"><span class="n">' + a.n + '</span>' +
+            '<span class="rail"><i style="width:' + u[a.k] + '%;background:' + a.c + '"></i></span>' +
+            '<span class="v">' + u[a.k] + '</span></div>';
+  });
+  $('resBars').innerHTML = bars;
+  if(preview){
+    $('shareBtn').textContent = '生成这张糖纸的分享图';
+  }else{
+    $('shareBtn').textContent = '生成结果分享图';
+  }
+}
+
+/* ================= 图鉴 ================= */
+var GAL_CATS = ['全部','甜系','酸系','气泡系','醇系'];
+function renderGallery(){
+  var chips = '';
+  GAL_CATS.forEach(function(c){
+    chips += '<button data-cat="' + c + '" class="' + (S.galCat === c ? 'on' : '') + '">' + c + '</button>';
+  });
+  $('galChips').innerHTML = chips;
+  var btns = $('galChips').querySelectorAll('button');
+  for(var i=0;i<btns.length;i++){ btns[i].addEventListener('click', onCat); }
+
+  var html = '';
+  FLAVORS.forEach(function(f, idx){
+    if(S.galCat !== '全部' && f.cat !== S.galCat) return;
+    html += '<button class="card" data-idx="' + idx + '">' +
+            badgeHTML(f) +
+            '<div class="cn">' + f.name + '</div>' +
+            '<div class="ct">' + f.tag + '</div></button>';
+  });
+  $('galGrid').innerHTML = html;
+  var cards = $('galGrid').querySelectorAll('.card');
+  for(var j=0;j<cards.length;j++){ cards[j].addEventListener('click', onCard); }
+}
+function onCat(e){ S.galCat = e.currentTarget.getAttribute('data-cat'); renderGallery(); }
+function onCard(e){
+  var idx = parseInt(e.currentTarget.getAttribute('data-idx'), 10);
+  var f = FLAVORS[idx];
+  var u = {};
+  AXES.forEach(function(a, i){ u[a.k] = f.p[i]; });
+  S.res = {u:u, flavor:f, sim:null, preview:true};
+  go('result');
+  renderResult(S.res, true);
+}
+
+/* ================= 分享图 ================= */
+var FONT = '"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
+function rr(c, x, y, w, h, r){
+  c.beginPath();
+  c.moveTo(x + r, y);
+  c.arcTo(x + w, y, x + w, y + h, r);
+  c.arcTo(x + w, y + h, x, y + h, r);
+  c.arcTo(x, y + h, x, y, r);
+  c.arcTo(x, y, x + w, y, r);
+  c.closePath();
+}
+function drawShare(){
+  var res = S.res, f = res.flavor, u = res.u, sim = res.sim;
+  var W = 750, H = 1000, DPR = 2;
+  var cv = document.createElement('canvas');
+  cv.width = W * DPR; cv.height = H * DPR;
+  var c = cv.getContext('2d');
+  c.scale(DPR, DPR);
+
+  c.fillStyle = '#fdf6f0'; c.fillRect(0, 0, W, H);
+  var g = c.createLinearGradient(0, 0, 0, 280);
+  g.addColorStop(0, '#ffe8f0'); g.addColorStop(1, 'rgba(253,246,240,0)');
+  c.fillStyle = g; c.fillRect(0, 0, W, 280);
+
+  c.save();
+  c.shadowColor = 'rgba(150,100,90,.16)'; c.shadowBlur = 30; c.shadowOffsetY = 12;
+  c.fillStyle = '#fff'; rr(c, 40, 50, 670, 900, 34); c.fill();
+  c.restore();
+  c.strokeStyle = '#f6e5dd'; c.lineWidth = 2; rr(c, 40, 50, 670, 900, 34); c.stroke();
+
+  c.textAlign = 'center';
+  c.fillStyle = '#c59a9a';
+  c.font = '600 19px ' + FONT;
+  c.fillText('S W E E T   T E S T', 375, 114);
+  c.fillStyle = '#b09a95';
+  c.font = '400 22px ' + FONT;
+  c.fillText('你是什么口味的糖', 375, 152);
+
+  c.fillStyle = f.color;
+  c.beginPath(); c.arc(375, 258, 64, 0, Math.PI*2); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.55)';
+  c.beginPath(); c.arc(355, 235, 20, 0, Math.PI*2); c.fill();
+
+  var okEmoji = EMOJI_OK(f.emoji);
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  if(okEmoji){
+    c.font = '58px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    c.fillStyle = '#000';
+    c.fillText(f.emoji, 375, 262);
+  }else{
+    c.font = '600 46px ' + FONT;
+    c.fillStyle = '#7a4c55';
+    c.fillText(f.name.charAt(0), 375, 262);
+  }
+  c.textBaseline = 'alphabetic';
+
+  c.fillStyle = '#33242a';
+  c.font = '700 48px ' + FONT;
+  c.fillText(f.name, 375, 388);
+
+  c.fillStyle = '#8d7975';
+  c.font = '400 24px ' + FONT;
+  c.fillText(f.tag, 375, 430);
+
+  c.fillStyle = '#fff2f6';
+  rr(c, 258, 458, 234, 50, 25); c.fill();
+  c.strokeStyle = '#ffe0e8'; c.lineWidth = 1.5; rr(c, 258, 458, 234, 50, 25); c.stroke();
+  if(sim === null || sim === undefined){
+    c.textAlign = 'center';
+    c.fillStyle = '#b98d96'; c.font = '400 19px ' + FONT;
+    c.fillText('糖 果 图 鉴 · 口 味 档 案', 375, 489);
+  }else{
+    c.textAlign = 'left';
+    c.fillStyle = '#b98d96'; c.font = '400 19px ' + FONT;
+    c.fillText('相似度', 312, 489);
+    c.fillStyle = '#d94a6a'; c.font = '700 28px ' + FONT;
+    c.fillText(sim + '%', 392, 490);
+  }
+
+  var y0 = 584;
+  c.textAlign = 'left';
+  c.fillStyle = '#bda7a0'; c.font = '400 18px ' + FONT;
+  c.fillText('你的口味配方', 92, 552);
+  AXES.forEach(function(a, i){
+    var y = y0 + i * 48;
+    c.textAlign = 'left';
+    c.fillStyle = '#a2887f'; c.font = '400 19px ' + FONT;
+    c.fillText(a.n, 92, y + 6);
+    c.fillStyle = '#f7ece7';
+    rr(c, 176, y - 7, 402, 14, 7); c.fill();
+    c.fillStyle = a.c;
+    var w = Math.max(8, 402 * u[a.k] / 100);
+    rr(c, 176, y - 7, w, 14, 7); c.fill();
+    c.textAlign = 'right';
+    c.fillStyle = '#bda7a0'; c.font = '400 17px ' + FONT;
+    c.fillText(u[a.k], 668, y + 6);
+  });
+
+  c.textAlign = 'center';
+  c.fillStyle = '#c7aca6'; c.font = '400 18px ' + FONT;
+  c.fillText('20 道题 · 拆开你的糖纸看看', 375, 882);
+  c.fillStyle = '#ddc6c0'; c.font = '400 16px ' + FONT;
+  c.fillText('你是什么口味的糖 · 趣味测试', 375, 914);
+
+  return cv.toDataURL('image/png');
+}
+
+function openShare(){
+  if(!S.res) return;
+  var data = drawShare();
+  $('shareImg').src = data;
+  $('shareLayer').classList.add('on');
+  S.shareData = data;
+  var ua = navigator.userAgent || '';
+  if(/iPhone|iPad|iPod|MicroMessenger/i.test(ua)){
+    $('shareTip').textContent = '长按图片保存到相册，再发小红书';
+  }else{
+    $('shareTip').textContent = '长按图片保存，或点下面按钮下载';
+  }
+}
+function closeShare(){ $('shareLayer').classList.remove('on'); }
+function downloadShare(){
+  if(!S.shareData) return;
+  var a = document.createElement('a');
+  a.href = S.shareData;
+  a.download = '你是什么口味的糖-' + S.res.flavor.name + '.png';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  $('shareTip').textContent = '已开始下载；没反应就长按图片保存';
+}
+
+/* ================= 文案复制 ================= */
+function copyText(){
+  if(!S.res) return;
+  var f = S.res.flavor, sim = S.res.sim;
+  var txt = (sim === null || sim === undefined)
+    ? '糖果图鉴里的「' + f.name + '」——' + f.tag + '。' + f.desc +
+      ' 你是什么口味的糖？20 道题，拆开你的糖纸看看。'
+    : '我测出来是「' + f.name + '」——' + f.tag + '，相似度 ' + sim + '%。' +
+      f.desc + ' 你是什么口味的糖？20 道题，拆开你的糖纸看看。';
+  var y = $('copyBtn');
+  var done = function(){ y.textContent = '已复制，去发小红书吧'; setTimeout(function(){ y.textContent = '复制结果文案'; }, 1800); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done, function(){ fallbackCopy(txt, done); });
+  }else{
+    fallbackCopy(txt, done);
+  }
+}
+function fallbackCopy(txt, done){
+  var ta = document.createElement('textarea');
+  ta.value = txt;
+  ta.style.position = 'fixed'; ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand('copy'); done(); }catch(e){ alert('长按选中这段文字复制：\n\n' + txt); }
+  document.body.removeChild(ta);
+}
+
+/* ================= 事件绑定 ================= */
+$('startBtn').addEventListener('click', function(){
+  S.i = 0; S.ans = []; S.res = null; go('quiz');
+});
+$('backBtn').addEventListener('click', prev);
+$('againBtn').addEventListener('click', function(){
+  S.i = 0; S.ans = []; S.res = null; go('quiz');
+});
+$('shareBtn').addEventListener('click', openShare);
+$('copyBtn').addEventListener('click', copyText);
+$('toGalHome').addEventListener('click', function(){ S.galFrom = 'home'; go('gallery'); });
+$('toGalRes').addEventListener('click', function(){ S.galFrom = 'result'; go('gallery'); });
+$('galBack').addEventListener('click', function(){
+  if(S.galFrom === 'result' && S.realRes){
+    S.res = S.realRes;
+    go('result');
+    renderResult(S.res);
+  }else{
+    go('home');
+  }
+});
+$('closeShare').addEventListener('click', closeShare);
+$('dlBtn').addEventListener('click', downloadShare);
+$('shareLayer').addEventListener('click', function(e){
+  if(e.target === $('shareLayer')) closeShare();
+});
+
+/* 初始路由 */
+(function(){
+  var h = (location.hash || '').replace('#','');
+  if(h === 'quiz'){ show('quiz'); }
+  else if(h === 'gallery'){ show('gallery'); }
+  else { show('home'); }
+})();
+</script>
+</body>
+</html>
